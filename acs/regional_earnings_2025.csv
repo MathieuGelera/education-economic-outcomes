@@ -1,0 +1,21 @@
+year,region_code,region_name,education,median_earnings,margin_of_error
+2025,1,Northeast,Less than high school graduate,35124,551
+2025,1,Northeast,High school graduate (includes equivalency),42712,546
+2025,1,Northeast,Some college or associate's degree,51194,217
+2025,1,Northeast,Bachelor's degree,77376,537
+2025,1,Northeast,Graduate or professional degree,96024,745
+2025,2,Midwest,Less than high school graduate,35584,438
+2025,2,Midwest,High school graduate (includes equivalency),41585,158
+2025,2,Midwest,Some college or associate's degree,50041,190
+2025,2,Midwest,Bachelor's degree,69867,569
+2025,2,Midwest,Graduate or professional degree,84245,1016
+2025,3,South,Less than high school graduate,32480,302
+2025,3,South,High school graduate (includes equivalency),40210,123
+2025,3,South,Some college or associate's degree,47141,187
+2025,3,South,Bachelor's degree,67333,335
+2025,3,South,Graduate or professional degree,86762,431
+2025,4,West,Less than high school graduate,35987,282
+2025,4,West,High school graduate (includes equivalency),43489,494
+2025,4,West,Some college or associate's degree,51384,163
+2025,4,West,Bachelor's degree,76851,343
+2025,4,West,Graduate or professional degree,101495,237
