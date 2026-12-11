@@ -88,7 +88,21 @@ Median earnings rose across the five education categories in each region (Figure
 The ACS error bars apply to the individual medians. Table 1 reports differences between point estimates, whose uncertainty would require a separate calculation. Error-bar overlap alone cannot establish statistical significance. The published earnings figures use a common dollar year and lack a regional cost-of-living adjustment, so comparisons describe earnings in dollars rather than differences in purchasing power.
 
 ### National and Regional Poverty Rates by educational attainment, 2025 and over time from 2011-2024
-*shaffana 
+Poverty rate trends across the four educational levels were consistent nationally, and when looking at region specific in 2025. People over the age of 25 with less than a high school degree had the highest level of unemployment, from 19-25%. High School graduates had the second highest level of unemployment, ranging from 13-14%, followed by those with some college education or associated degrees. The lowest poverty rates were for those with a bachelors degree or higher, hovering near 4%. All 4 regions did have similar trends, however the West did have lower poverty rates (19.7%) for those with less than high school, that compared to the other 3 regions and nationally which range from 23.4 to 25.8%. This could be because of a higher number of metro hubs for jobs and economic opportunities. The west census region also has has higher baseline paychecks, and because there is one cut off used nationally across all regions, it could have less people under the cutoff, even though daily expenses may be hard to pay.
+
+
+![Four bars showing U.S. poverty rates by educational attainment in 2025.](poverty_national.png)
+
+
+**Figure 4. U.S. poverty rate by educational attainment, 2025.** Rates are the share of people age 25 and older below the poverty level within each education group. Source is the U.S. Census Bureau, 2025 ACS 1-year detailed table B17003.
+
+
+![Four Census region panels showing poverty rates by educational attainment in 2025.](poverty_by_region.png)
+
+
+**Figure 5. Poverty rate by educational attainment and Census region, 2025.** All panels share the same scale. Source is the U.S. Census Bureau, 2025 ACS 1-year detailed table B17003.
+
+ 
 
 ### Annual wages by college major, 2024
 
