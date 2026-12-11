@@ -7,7 +7,7 @@
 ## Group members and contributions
 
 - **Mathieu Gelera** led the national unemployment analysis. He built the BLS data acquisition and cleaning notebook and produced the trend and average-rate figures.
-- **[Full name of ACS lead]** led the supporting regional earnings analysis and prepared the ACS workflow, figure, and write-up.
+- **Kavish Kartha** led the 2025 ACS regional earnings analysis, prepared its Python workflow, cleaned data, figure, and write-up, and assembled the initial group report draft from the team's materials.
 - **Shaffana Mustafa** conducted analyses using the ACS data for poverty rates based on educational attainment, comparing across national, and regional trends
 - 
 
