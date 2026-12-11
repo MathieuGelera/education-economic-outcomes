@@ -9,7 +9,7 @@
 - **Mathieu Gelera** led the national unemployment analysis. He built the BLS data acquisition and cleaning notebook and produced the trend and average-rate figures.
 - **Kavish Kartha** led the 2025 ACS regional earnings analysis, prepared its Python workflow, cleaned data, figure, and write-up, and assembled the initial group report draft from the team's materials.
 - **Shaffana Mustafa** conducted analyses using the ACS data for poverty rates based on educational attainment, comparing across national, and regional trends
-- 
+- **Yu Han** analyzed the relationship between college majors and annual wages using the 2024 ACS PUMS data. He was responsible for data collection, cleaning, SQL database storage, weighted median calculations, visualizations, and interpretation of the results.
 
 We divided the empirical work by source and outcome. Mathieu worked on national unemployment over time, and the ACS lead worked on regional earnings for 2025. [Confirm the final report editing and submission responsibilities.]
 
@@ -44,6 +44,13 @@ In Python, we selected the published records for the Northeast, Midwest, South, 
 ### National and Regional Poverty Rates by educational attainment, 2025 and over time from 2011-2024
 We used data from the US Census Bureau's ACS Survey, specifically the B17003 table, "Poverty Status in the Past 12 Months of Individuals by Sex by Educational Attainment." This information contained poverty rates for those over the ages of 25, nationally and region specific. The education groups are less than high school, atleast high school graduate, some college or associates, and bachelor's degrees or higher. 
 To look at trends over time, we got the data through the census api. 2020 is not included due to the Covid-19 pandemic. The data gives counts by below or above poverty level, sex, and education.  To get the poverty rate percent, we divide the total people below the poverty rate for both women and men, by the total sum of the counts for women and men. The ACS updates poverty thresholds every year based on family size and inflation, so rates can be compared across years.
+
+### Annual wages by college major, 2024
+
+We used the 2024 American Community Survey (ACS) 1-year Public Use Microdata Sample (PUMS) from the U.S. Census Bureau to examine how annual wages vary across college majors.
+The original dataset contained 3,422,888 observations. Using Python and pandas, we selected individuals aged 25–64 who held at least a bachelor's degree and reported positive wage income. We also checked for missing or invalid values. After cleaning, the final sample contained 570,081 observations.
+We grouped the first reported bachelor's degree fields into broader academic categories and adjusted wages to 2024 dollars. The cleaned data were stored in a SQLite database, and SQL was used to summarize sample sizes and population weights.
+We calculated weighted median annual wages using the ACS person-level survey weights. Two horizontal bar charts were created using Matplotlib to compare wages across selected college majors and between science and engineering degree holders and other degree holders.
 
 ## Results
 
@@ -83,6 +90,12 @@ The ACS error bars apply to the individual medians. Table 1 reports differences 
 ### National and Regional Poverty Rates by educational attainment, 2025 and over time from 2011-2024
 *shaffana 
 
+### Annual wages by college major, 2024
+
+Engineering had the highest weighted median annual wages among the selected fields at $113,708, followed by computing and information at $106,601 and engineering technologies at $101,525. Mathematics and statistics also had relatively high median wages at $93,403. Education and fine arts had the lowest median wages, both at $60,915.<img width="1978" height="1653" alt="major_wages" src="https://github.com/user-attachments/assets/4b4633a5-f230-4b84-b7d9-cbdd7e030e32" />
+The results suggest that economic outcomes vary not only by educational attainment but also by field of study.
+Science and engineering degree holders had weighted median annual wages of approximately $91,372, compared with $73,098 for other degree holders. This represents a difference of approximately $18,274, or 25%.<img width="1972" height="577" alt="degree_group_wages" src="https://github.com/user-attachments/assets/645da8fa-7db5-4810-98db-1ce630306421" />
+However, these differences do not necessarily reflect the direct effect of college major on wages. Other factors, such as work experience, occupation, location, and working hours, may also explain the differences. The analysis is limited to individuals with positive wage income.
 
 ## Summary
 
@@ -97,6 +110,9 @@ The analyses complement each other by examining national unemployment over time 
 - U.S. Census Bureau. *2025 American Community Survey 1-year estimates, detailed table B20004*. [Table B20004](https://data.census.gov/table/ACSDT1Y2025.B20004) · [2025 variable metadata](https://api.census.gov/data/2025/acs/acs1/groups/B20004.html)
 - U.S. Census Bureau. *2025 ACS 1-year Table-Based Summary File*. The B20004 data file was retrieved December 9, 2026. [Summary File documentation](https://www.census.gov/programs-surveys/acs/data/summary-file.2025.html) · [Original data download](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b20004.dat) · [Regional geography file](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/Geos20251YR.txt)
 - U.S. Census Bureau. *American Community Survey Accuracy of the Data (2025).* [Margins of error, PDF page 22](https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/ACS_Accuracy_of_Data_2025.pdf#page=22)
+- - U.S. Census Bureau. *2024 American Community Survey 1-year Public Use Microdata Sample (PUMS).* https://www.census.gov/programs-surveys/acs/microdata/documentation/2024.html
+- U.S. Census Bureau. *2024 ACS PUMS Variable Definitions.* https://api.census.gov/data/2024/acs/acs1/pums/variables.html
+- U.S. Census Bureau. *2024 ACS PUMS Person-Level Data.* https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_pus.zip
 
 ## List of Figures and Tables
 
