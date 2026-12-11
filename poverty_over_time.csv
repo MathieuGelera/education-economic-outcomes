@@ -1,0 +1,281 @@
+year,area,education,poverty_rate
+2011,United States,Less than HS,27.868738313461147
+2011,United States,HS grad,14.157667758981091
+2011,United States,Some college/associate's,10.517229754430252
+2011,United States,Bachelor's or higher,4.425654134823538
+2011,Northeast,Less than HS,26.055235748210418
+2011,Northeast,HS grad,12.472459819821758
+2011,Northeast,Some college/associate's,9.24249450001658
+2011,Northeast,Bachelor's or higher,4.203438859763558
+2011,Midwest,Less than HS,26.742802405853027
+2011,Midwest,HS grad,12.784128144455593
+2011,Midwest,Some college/associate's,10.308374188909013
+2011,Midwest,Bachelor's or higher,4.026482602622243
+2011,South,Less than HS,29.607322412075234
+2011,South,HS grad,15.519894956333673
+2011,South,Some college/associate's,10.951278217179658
+2011,South,Bachelor's or higher,4.363186196711901
+2011,West,Less than HS,26.953926722438794
+2011,West,HS grad,14.87375804315023
+2011,West,Some college/associate's,10.86339148573379
+2011,West,Bachelor's or higher,5.049832931020637
+2012,United States,Less than HS,28.038356878486923
+2012,United States,HS grad,14.342634397722293
+2012,United States,Some college/associate's,10.784454599865164
+2012,United States,Bachelor's or higher,4.5102179485215945
+2012,Northeast,Less than HS,26.12303461227967
+2012,Northeast,HS grad,12.743056437383235
+2012,Northeast,Some college/associate's,9.478561370590414
+2012,Northeast,Bachelor's or higher,4.25687414406201
+2012,Midwest,Less than HS,27.292346368098787
+2012,Midwest,HS grad,13.13268619973913
+2012,Midwest,Some college/associate's,10.358612316146282
+2012,Midwest,Bachelor's or higher,4.050287103838612
+2012,South,Less than HS,29.700177878894266
+2012,South,HS grad,15.558864016682913
+2012,South,Some college/associate's,11.292068216381308
+2012,South,Bachelor's or higher,4.455810468909735
+2012,West,Less than HS,27.06875994379566
+2012,West,HS grad,15.036322084305008
+2012,West,Some college/associate's,11.226287781715614
+2012,West,Bachelor's or higher,5.198050988075631
+2013,United States,Less than HS,27.72246494532931
+2013,United States,HS grad,14.610058926868264
+2013,United States,Some college/associate's,10.936226133201693
+2013,United States,Bachelor's or higher,4.781880232451012
+2013,Northeast,Less than HS,26.525513031313306
+2013,Northeast,HS grad,13.108502298464074
+2013,Northeast,Some college/associate's,9.740774188780803
+2013,Northeast,Bachelor's or higher,4.495846706074264
+2013,Midwest,Less than HS,27.01508200220819
+2013,Midwest,HS grad,13.284454342545096
+2013,Midwest,Some college/associate's,10.753821352416072
+2013,Midwest,Bachelor's or higher,4.3010583969691965
+2013,South,Less than HS,29.228495455268867
+2013,South,HS grad,15.794347506603742
+2013,South,Some college/associate's,11.345449740642405
+2013,South,Bachelor's or higher,4.766534489449011
+2013,West,Less than HS,26.538480595968544
+2013,West,HS grad,15.37931094810127
+2013,West,Some college/associate's,11.225091974811507
+2013,West,Bachelor's or higher,5.461406028802665
+2014,United States,Less than HS,27.848861004062307
+2014,United States,HS grad,14.664806191521999
+2014,United States,Some college/associate's,10.619366301643803
+2014,United States,Bachelor's or higher,4.6619656314356135
+2014,South,Less than HS,29.418626020146853
+2014,South,HS grad,15.869934557902404
+2014,South,Some college/associate's,10.994272405948195
+2014,South,Bachelor's or higher,4.616984669242288
+2014,West,Less than HS,26.50746675313489
+2014,West,HS grad,15.391171919070727
+2014,West,Some college/associate's,10.816704229850911
+2014,West,Bachelor's or higher,5.3451482211967605
+2014,Northeast,Less than HS,27.075201065285253
+2014,Northeast,HS grad,13.229749196395604
+2014,Northeast,Some college/associate's,9.834180757616734
+2014,Northeast,Bachelor's or higher,4.41173552004258
+2014,Midwest,Less than HS,26.821453917771986
+2014,Midwest,HS grad,13.23264303504825
+2014,Midwest,Some college/associate's,10.308830392221692
+2014,Midwest,Bachelor's or higher,4.184933433992966
+2015,United States,Less than HS,26.466520599185003
+2015,United States,HS grad,14.084675024330078
+2015,United States,Some college/associate's,10.191923948809622
+2015,United States,Bachelor's or higher,4.494229490658571
+2015,Northeast,Less than HS,26.42297974558596
+2015,Northeast,HS grad,12.805923922143432
+2015,Northeast,Some college/associate's,9.568922589985965
+2015,Northeast,Bachelor's or higher,4.440995059014063
+2015,Midwest,Less than HS,25.40827002372828
+2015,Midwest,HS grad,12.836592259882304
+2015,Midwest,Some college/associate's,9.787965110605684
+2015,Midwest,Bachelor's or higher,3.888340018887719
+2015,South,Less than HS,27.894713047052797
+2015,South,HS grad,15.267301865298386
+2015,South,Some college/associate's,10.560682052054226
+2015,South,Bachelor's or higher,4.480228398973099
+2015,West,Less than HS,24.930148297718418
+2015,West,HS grad,14.449746787343866
+2015,West,Some college/associate's,10.380011825073135
+2015,West,Bachelor's or higher,5.058476082973916
+2016,United States,Less than HS,25.42819089985796
+2016,United States,HS grad,13.866124806211786
+2016,United States,Some college/associate's,9.965135883259576
+2016,United States,Bachelor's or higher,4.442990500702101
+2016,Northeast,Less than HS,25.850799837836266
+2016,Northeast,HS grad,12.791494151815522
+2016,Northeast,Some college/associate's,9.17467726408255
+2016,Northeast,Bachelor's or higher,4.269488136129044
+2016,Midwest,Less than HS,25.568484885300713
+2016,Midwest,HS grad,12.655982179888742
+2016,Midwest,Some college/associate's,9.676609484502295
+2016,Midwest,Bachelor's or higher,3.89392211539266
+2016,South,Less than HS,26.66260869198367
+2016,South,HS grad,15.055917076201023
+2016,South,Some college/associate's,10.352524051144442
+2016,South,Bachelor's or higher,4.544751953397846
+2016,West,Less than HS,23.179691836596458
+2016,West,HS grad,13.935684233308757
+2016,West,Some college/associate's,10.113106651242255
+2016,West,Bachelor's or higher,4.892739957105724
+2017,United States,Less than HS,24.704182948206522
+2017,United States,HS grad,13.674789275975158
+2017,United States,Some college/associate's,9.52621466437891
+2017,United States,Bachelor's or higher,4.345971406484358
+2017,South,Less than HS,26.41340216405399
+2017,South,HS grad,14.797576928401234
+2017,South,Some college/associate's,10.026960681015243
+2017,South,Bachelor's or higher,4.341769357276109
+2017,West,Less than HS,22.004319643009758
+2017,West,HS grad,13.456471411840601
+2017,West,Some college/associate's,9.558762402103833
+2017,West,Bachelor's or higher,4.836799507512238
+2017,Northeast,Less than HS,25.304056835548426
+2017,Northeast,HS grad,12.831772029918444
+2017,Northeast,Some college/associate's,8.887083887724438
+2017,Northeast,Bachelor's or higher,4.145999728961245
+2017,Midwest,Less than HS,24.215404343686153
+2017,Midwest,HS grad,12.612584371551483
+2017,Midwest,Some college/associate's,9.065430022994851
+2017,Midwest,Bachelor's or higher,3.9537162607156198
+2018,United States,Less than HS,24.37655358838801
+2018,United States,HS grad,13.479567972345995
+2018,United States,Some college/associate's,9.49662535597646
+2018,United States,Bachelor's or higher,4.3548535805825574
+2018,Northeast,Less than HS,25.178165890337244
+2018,Northeast,HS grad,12.570172371187855
+2018,Northeast,Some college/associate's,8.964902671815159
+2018,Northeast,Bachelor's or higher,4.240109536419199
+2018,Midwest,Less than HS,24.803264139937685
+2018,Midwest,HS grad,12.625474131552648
+2018,Midwest,Some college/associate's,9.175828496651132
+2018,Midwest,Bachelor's or higher,3.8809442816682234
+2018,South,Less than HS,25.895371364482283
+2018,South,HS grad,14.675570245790905
+2018,South,Some college/associate's,9.974308087260278
+2018,South,Bachelor's or higher,4.4710394952496335
+2018,West,Less than HS,21.312563792842898
+2018,West,HS grad,12.905584186527014
+2018,West,Some college/associate's,9.374790625698108
+2018,West,Bachelor's or higher,4.664587397392863
+2019,United States,Less than HS,23.37439149148861
+2019,United States,HS grad,13.061573429020676
+2019,United States,Some college/associate's,9.109488057911364
+2019,United States,Bachelor's or higher,4.0742241015162834
+2019,South,Less than HS,25.00175578984486
+2019,South,HS grad,14.132179775344635
+2019,South,Some college/associate's,9.540090860768883
+2019,South,Bachelor's or higher,4.193966250583189
+2019,West,Less than HS,20.025333424815145
+2019,West,HS grad,12.374829393945703
+2019,West,Some college/associate's,8.962010498488755
+2019,West,Bachelor's or higher,4.368718737428199
+2019,Northeast,Less than HS,24.604739134834173
+2019,Northeast,HS grad,12.405731659944639
+2019,Northeast,Some college/associate's,8.666385368296096
+2019,Northeast,Bachelor's or higher,3.9432628519405326
+2019,Midwest,Less than HS,23.567830136890166
+2019,Midwest,HS grad,12.320574899282834
+2019,Midwest,Some college/associate's,8.828800183011774
+2019,Midwest,Bachelor's or higher,3.624039007451128
+2021,United States,Less than HS,24.073408724090182
+2021,United States,HS grad,14.4143005889688
+2021,United States,Some college/associate's,9.910406840318636
+2021,United States,Bachelor's or higher,4.615868064952622
+2021,Northeast,Less than HS,25.257187883527838
+2021,Northeast,HS grad,13.900276141946113
+2021,Northeast,Some college/associate's,9.901227365377737
+2021,Northeast,Bachelor's or higher,4.553471075669215
+2021,West,Less than HS,20.60737743470088
+2021,West,HS grad,13.714736227819238
+2021,West,Some college/associate's,9.752663877927898
+2021,West,Bachelor's or higher,5.05815988801767
+2021,South,Less than HS,25.943544098213202
+2021,South,HS grad,15.484155564094344
+2021,South,Some college/associate's,10.375963822727181
+2021,South,Bachelor's or higher,4.642973607132535
+2021,Midwest,Less than HS,24.051120807178634
+2021,Midwest,HS grad,13.562720783093972
+2021,Midwest,Some college/associate's,9.289288835332346
+2021,Midwest,Bachelor's or higher,4.078273462064977
+2022,United States,Less than HS,24.479887541560217
+2022,United States,HS grad,14.436773488342585
+2022,United States,Some college/associate's,10.004283928896097
+2022,United States,Bachelor's or higher,4.545352020110595
+2022,Northeast,Less than HS,26.09519273618239
+2022,Northeast,HS grad,14.440602966325057
+2022,Northeast,Some college/associate's,9.816083302023326
+2022,Northeast,Bachelor's or higher,4.403092500369923
+2022,Midwest,Less than HS,24.92868769107313
+2022,Midwest,HS grad,13.879417625680102
+2022,Midwest,Some college/associate's,9.672224676022987
+2022,Midwest,Bachelor's or higher,4.049476062328784
+2022,South,Less than HS,26.06421763675706
+2022,South,HS grad,15.220757900473458
+2022,South,Some college/associate's,10.31951592994908
+2022,South,Bachelor's or higher,4.686782093152814
+2022,West,Less than HS,20.97700078894589
+2022,West,HS grad,13.497833606713675
+2022,West,Some college/associate's,9.919011926696681
+2022,West,Bachelor's or higher,4.846499978802772
+2023,United States,Less than HS,24.290986225265044
+2023,United States,HS grad,14.56513267161533
+2023,United States,Some college/associate's,9.966484381824777
+2023,United States,Bachelor's or higher,4.61941548097001
+2023,Northeast,Less than HS,26.294962601054902
+2023,Northeast,HS grad,14.49473653885815
+2023,Northeast,Some college/associate's,9.945662893397277
+2023,Northeast,Bachelor's or higher,4.46244539426368
+2023,Midwest,Less than HS,24.577357382730547
+2023,Midwest,HS grad,13.867418754557521
+2023,Midwest,Some college/associate's,9.430957595960502
+2023,Midwest,Bachelor's or higher,4.196805959290628
+2023,South,Less than HS,26.06730495953821
+2023,South,HS grad,15.379867639436084
+2023,South,Some college/associate's,10.254085678711517
+2023,South,Bachelor's or higher,4.745970165091971
+2023,West,Less than HS,20.356155164284736
+2023,West,HS grad,13.767867841062936
+2023,West,Some college/associate's,9.999234991940025
+2023,West,Bachelor's or higher,4.892355134962666
+2024,United States,Less than HS,24.041578621851386
+2024,United States,HS grad,14.337541443713857
+2024,United States,Some college/associate's,9.694325688772643
+2024,United States,Bachelor's or higher,4.560382099918716
+2024,Northeast,Less than HS,25.591936090160832
+2024,Northeast,HS grad,14.530281455676976
+2024,Northeast,Some college/associate's,9.470501781149418
+2024,Northeast,Bachelor's or higher,4.427090160112536
+2024,Midwest,Less than HS,24.865526278119734
+2024,Midwest,HS grad,13.771288909503433
+2024,Midwest,Some college/associate's,9.374853583397249
+2024,Midwest,Bachelor's or higher,4.165341848767176
+2024,South,Less than HS,25.620837594838527
+2024,South,HS grad,15.039269329510162
+2024,South,Some college/associate's,10.037622086246394
+2024,South,Bachelor's or higher,4.635265757156424
+2024,West,Less than HS,20.37146816996366
+2024,West,HS grad,13.384373215542793
+2024,West,Some college/associate's,9.567166060712903
+2024,West,Bachelor's or higher,4.866187445403594
+2025,United States,Less than HS,23.440063434537883
+2025,United States,HS grad,14.207708931185994
+2025,United States,Some college/associate's,9.71469123328614
+2025,United States,Bachelor's or higher,4.584978260968932
+2025,Northeast,Less than HS,25.7514630110581
+2025,Northeast,HS grad,13.92309891486848
+2025,Northeast,Some college/associate's,9.704111136439325
+2025,Northeast,Bachelor's or higher,4.436722987287801
+2025,Midwest,Less than HS,23.9315543601359
+2025,Midwest,HS grad,13.80749212691362
+2025,Midwest,Some college/associate's,9.375898084012011
+2025,Midwest,Bachelor's or higher,4.04344721585419
+2025,South,Less than HS,24.866077491229113
+2025,South,HS grad,14.960452632245847
+2025,South,Some college/associate's,9.949861315952216
+2025,South,Bachelor's or higher,4.711013101290759
+2025,West,Less than HS,19.66700018437044
+2025,West,HS grad,13.404595311244497
+2025,West,Some college/associate's,9.64458722088197
+2025,West,Bachelor's or higher,4.940335132348577
