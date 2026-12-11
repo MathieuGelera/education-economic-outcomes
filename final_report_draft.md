@@ -8,7 +8,8 @@
 
 - **Mathieu Gelera** led the national unemployment analysis. He built the BLS data acquisition and cleaning notebook and produced the trend and average-rate figures.
 - **[Full name of ACS lead]** led the supporting regional earnings analysis and prepared the ACS workflow, figure, and write-up.
-- **[Any additional member names and contributions, if applicable]** [Confirm with the group.]
+- **Shaffana Mustafa** conducted analyses using the ACS data for poverty rates based on educational attainment, comparing across national, and regional trends
+- 
 
 We divided the empirical work by source and outcome. Mathieu worked on national unemployment over time, and the ACS lead worked on regional earnings for 2025. [Confirm the final report editing and submission responsibilities.]
 
@@ -39,6 +40,9 @@ The Python notebook fetched the annual HTML tables using the requests library an
 We downloaded detailed table B20004 from the U.S. Census Bureau's official 2025 American Community Survey (ACS) 1-year Summary File. The table measures median earnings in the past 12 months among people age 25 and older with earnings, in 2025 inflation-adjusted dollars. [2025 ACS Summary File](https://www.census.gov/programs-surveys/acs/data/summary-file.2025.html) · [2025 ACS table B20004](https://data.census.gov/table/ACSDT1Y2025.B20004)
 
 In Python, we selected the published records for the Northeast, Midwest, South, and West by their full-region Census geography IDs. We retained the totals across sexes for five categories: less than high school graduate, high school graduate (includes equivalency), some college or associate's degree, bachelor's degree, and graduate or professional degree. We reshaped the published estimates and 90% margins of error into one row per region and education category. We checked that each expected region ID appeared once in the source selection and that all 20 expected region-by-education combinations appeared exactly once in the reshaped data. We also verified that each estimate and margin of error was a nonnegative whole number, screening for missing values, symbolic annotations, and negative Census sentinel codes. For each region, we subtracted the median for high school graduates (including equivalency) from the median for people with a bachelor's degree. [2025 ACS accuracy documentation](https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/ACS_Accuracy_of_Data_2025.pdf#page=22) · [ACS source and processing notes](acs/README.md)
+
+### National and Regional Poverty Rates by educational attainment, 2025 and over time from 2011-2024
+*shaffana 
 
 ## Results
 
@@ -74,6 +78,10 @@ Median earnings rose across the five education categories in each region (Figure
 | West | $43,489 | $76,851 | $33,362 |
 
 The ACS error bars apply to the individual medians. Table 1 reports differences between point estimates, whose uncertainty would require a separate calculation. Error-bar overlap alone cannot establish statistical significance. The published earnings figures use a common dollar year and lack a regional cost-of-living adjustment, so comparisons describe earnings in dollars rather than differences in purchasing power.
+
+### National and Regional Poverty Rates by educational attainment, 2025 and over time from 2011-2024
+*shaffana 
+
 
 ## Summary
 
