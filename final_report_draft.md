@@ -23,7 +23,7 @@ We examined two economic outcomes by educational attainment in the United States
 
 ## Introduction
 
-Unemployment rates and earnings describe different aspects of economic outcomes. The unemployment rate measures the share of the labor force that is unemployed. Median earnings describe the midpoint of the earnings distribution for a specified population. An education group can be compared on both measures, but the estimates answer different questions because the groups eligible to enter each calculation differ.
+Unemployment rates and earnings describe different aspects of economic outcomes. The unemployment rate measures the share of the labor force that is unemployed. Median earnings describe the midpoint of the earnings distribution for a specified population. An education group can be compared on both measures, but the estimates answer different questions because the groups eligible to enter each calculation differ. The poverty rate shows the percentage of people whose income (or consumption) falls below a set poverty threshold. It looks at how many people in a group don't have enough money to cover basic needs
 
 Our primary question is how annual U.S. unemployment rates varied by educational attainment from 2011 through 2024 among labor-force participants age 25 and older. The national series lets us compare the ordering of rates across education groups as unemployment changed over time. Our supporting question is how median earnings varied by educational attainment across the Northeast, Midwest, South, and West Census regions in 2025 among people age 25 and older with earnings. A national earnings comparison can conceal regional variation in the dollar gap between bachelor’s-degree holders and high school graduates.
 
@@ -88,21 +88,27 @@ Median earnings rose across the five education categories in each region (Figure
 The ACS error bars apply to the individual medians. Table 1 reports differences between point estimates, whose uncertainty would require a separate calculation. Error-bar overlap alone cannot establish statistical significance. The published earnings figures use a common dollar year and lack a regional cost-of-living adjustment, so comparisons describe earnings in dollars rather than differences in purchasing power.
 
 ### National and Regional Poverty Rates by educational attainment, 2025 and over time from 2011-2024
-Poverty rate trends across the four educational levels were consistent nationally, and when looking at region specific in 2025. People over the age of 25 with less than a high school degree had the highest level of unemployment, from 19-25%. High School graduates had the second highest level of unemployment, ranging from 13-14%, followed by those with some college education or associated degrees. The lowest poverty rates were for those with a bachelors degree or higher, hovering near 4%. All 4 regions did have similar trends, however the West did have lower poverty rates (19.7%) for those with less than high school, that compared to the other 3 regions and nationally which range from 23.4 to 25.8%. This could be because of a higher number of metro hubs for jobs and economic opportunities. The west census region also has has higher baseline paychecks, and because there is one cut off used nationally across all regions, it could have less people under the cutoff, even though daily expenses may be hard to pay.
+Poverty rate trends across the four educational levels were consistent nationally, and when looking at region specific in 2025. People over the age of 25 with less than a high school degree had the highest poverty rates, from 19-25%. High School graduates had the second highest poverty rates, ranging from 13-14%, followed by those with some college education or associated degrees. The lowest poverty rates were for those with a bachelors degree or higher, hovering near 4%. All 4 regions did have similar trends, however the West did have lower poverty rates (19.7%) for those with less than high school, that compared to the other 3 regions and nationally which range from 23.4 to 25.8%. One possible explanation could be that because the west census region also has has higher baseline paychecks due to the higher number of metro hubs for jobs and economic opportunities. There's one poverty cut off used nationally across all regions, and because of the higher wages, many people in the west could be below this threshold even if daily expenses are hard to meet.
 
-
-![Four bars showing U.S. poverty rates by educational attainment in 2025.](poverty_national.png)
+![ U.S. poverty rates by educational attainment in 2025.](poverty_national.png)
 
 
 **Figure 4. U.S. poverty rate by educational attainment, 2025.** Rates are the share of people age 25 and older below the poverty level within each education group. Source is the U.S. Census Bureau, 2025 ACS 1-year detailed table B17003.
-
 
 ![Four Census region panels showing poverty rates by educational attainment in 2025.](poverty_by_region.png)
 
 
 **Figure 5. Poverty rate by educational attainment and Census region, 2025.** All panels share the same scale. Source is the U.S. Census Bureau, 2025 ACS 1-year detailed table B17003.
 
+ Additionally, we looked at these trends over time, from 2011-2024. The 2020 data was not conducted due to the pandemic. Looking at the trends over time, it corroborates our findings that the more education levels a person over the age of 25 attains, the lower the average poverty rate. 
  
+ ![ U.S. poverty rates by educational attainment from 2011 to 2025.](poverty_trend_national.png)
+
+**Figure 6. U.S. poverty rate by educational attainment, 2011–2025.** Rates are the share of people age 25 and older below the poverty level within each education group.Source is the U.S. Census Bureau, ACS 1-year detailed table B17003.
+
+![ Regional poverty rate trends by educational attainment from 2011 to 2025.](poverty_trend_by_region.png)
+
+**Figure 7. Poverty rate by educational attainment and Census region, 2011–2025.** All panels share the same scale. 2020 is excluded because standard ACS 1-year estimates were not released. Source is the U.S. Census Bureau, ACS 1-year detailed table B17003.
 
 ### Annual wages by college major, 2024
 
@@ -113,7 +119,7 @@ However, these differences do not necessarily reflect the direct effect of colle
 
 ## Summary
 
-The BLS series shows that the national ordering of unemployment rates across four education groups persisted from 2011 through 2024, including when all four rates rose in 2020. The ACS analysis shows a second pattern: in 2025, median earnings among people with earnings increased with attainment in each of the four Census regions, while the size of the bachelor's-to-high-school median gap varied across regions.
+The BLS series shows that the national ordering of unemployment rates across four education groups persisted from 2011 through 2024, including when all four rates rose in 2020. The ACS analysis shows a second pattern: in 2025, median earnings among people with earnings increased with attainment in each of the four Census regions, while the size of the bachelor's-to-high-school median gap varied across regions. It also shows how poverty rates were lower across educational groups with high educational attainment. 
 
 The analyses complement each other by examining national unemployment over time among civilian labor-force participants age 25 and older and regional earnings in a single year among people age 25 and older with earnings. The CPS groups bachelor's and advanced degrees together, while the ACS separates bachelor's degrees from graduate or professional degrees. The ACS high school category explicitly includes equivalency, and the BLS comparison uses high school graduates with no college. The comparisons describe published group estimates. They cannot isolate the causal effect of education on either outcome.
 
@@ -133,4 +139,11 @@ The analyses complement each other by examining national unemployment over time 
 - **Figure 1.** [Annual U.S. unemployment rates by educational attainment, 2011–2024](plots/unemployment_by_education.png)
 - **Figure 2.** [Mean annual U.S. unemployment rates by educational attainment, 2011–2024](plots/average_unemployment_by_education.png)
 - **Figure 3.** [Median earnings by educational attainment and Census region, 2025](acs/regional_earnings_2025.png)
+-**Figure 4**[ U.S. poverty rates by educational attainment in 2025.](poverty_national.png)
+- **Figure 5** [Regional poverty rates by educational attainment in 2025.](poverty_by_region.png)
+- **Figure 6** [ U.S. poverty rates by educational attainment from 2011 to 2025.](poverty_trend_national.png)
+- **Figure 7** ![ Regional poverty rate trends by educational attainment from 2011 to 2025.](poverty_trend_by_region.png)
+
+- 
+- 
 - **Table 1.** Bachelor's-degree and high-school-graduate median earnings by Census region, 2025
