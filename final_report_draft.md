@@ -1,6 +1,6 @@
 # Educational Background and Economic Outcomes in the United States
 
-**UC Davis · STA 141B · Final project report**
+**UC Davis · STA 141B · Final Project Report**
 
 **Review draft**
 
@@ -130,7 +130,7 @@ The analyses complement each other by examining national unemployment over time 
 - U.S. Census Bureau. *2025 American Community Survey 1-year estimates, detailed table B20004*. [Table B20004](https://data.census.gov/table/ACSDT1Y2025.B20004) · [2025 variable metadata](https://api.census.gov/data/2025/acs/acs1/groups/B20004.html)
 - U.S. Census Bureau. *2025 ACS 1-year Table-Based Summary File*. The B20004 data file was retrieved December 9, 2026. [Summary File documentation](https://www.census.gov/programs-surveys/acs/data/summary-file.2025.html) · [Original data download](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b20004.dat) · [Regional geography file](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/Geos20251YR.txt)
 - U.S. Census Bureau. *American Community Survey Accuracy of the Data (2025).* [Margins of error, PDF page 22](https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/ACS_Accuracy_of_Data_2025.pdf#page=22)
-- - U.S. Census Bureau. *2024 American Community Survey 1-year Public Use Microdata Sample (PUMS).* https://www.census.gov/programs-surveys/acs/microdata/documentation/2024.html
+- U.S. Census Bureau. *2024 American Community Survey 1-year Public Use Microdata Sample (PUMS).* https://www.census.gov/programs-surveys/acs/microdata/documentation/2024.html
 - U.S. Census Bureau. *2024 ACS PUMS Variable Definitions.* https://api.census.gov/data/2024/acs/acs1/pums/variables.html
 - U.S. Census Bureau. *2024 ACS PUMS Person-Level Data.* https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_pus.zip
 
@@ -139,7 +139,7 @@ The analyses complement each other by examining national unemployment over time 
 - **Figure 1.** [Annual U.S. unemployment rates by educational attainment, 2011–2024](plots/unemployment_by_education.png)
 - **Figure 2.** [Mean annual U.S. unemployment rates by educational attainment, 2011–2024](plots/average_unemployment_by_education.png)
 - **Figure 3.** [Median earnings by educational attainment and Census region, 2025](acs/regional_earnings_2025.png)
--**Figure 4**[ U.S. poverty rates by educational attainment in 2025.](poverty_national.png)
+- **Figure 4** [ U.S. poverty rates by educational attainment in 2025.](poverty_national.png)
 - **Figure 5** [Regional poverty rates by educational attainment in 2025.](poverty_by_region.png)
 - **Figure 6** [ U.S. poverty rates by educational attainment from 2011 to 2025.](poverty_trend_national.png)
 - **Figure 7**[ Regional poverty rate trends by educational attainment from 2011 to 2025.](poverty_trend_by_region.png)
