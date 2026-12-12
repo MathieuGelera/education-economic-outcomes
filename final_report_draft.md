@@ -1,149 +1,150 @@
 # Educational Background and Economic Outcomes in the United States
 
-**UC Davis · STA 141B · Final project report**
+**STA 141B, Fall 2026**
 
-**Review draft**
+**University of California, Davis**
 
 ## Group members and contributions
 
-- **Mathieu Gelera** led the national unemployment analysis. He built the BLS data acquisition and cleaning notebook and produced the trend and average-rate figures.
-- **Kavish Kartha** led the 2025 ACS regional earnings analysis, prepared its Python workflow, cleaned data, figure, and write-up, and assembled the initial group report draft from the team's materials.
-- **Shaffana Mustafa** conducted analyses using the ACS data for poverty rates based on educational attainment, comparing across national, and regional trends
-- **Yu Han** analyzed the relationship between college majors and annual wages using the 2024 ACS PUMS data. He was responsible for data collection, cleaning, SQL database storage, weighted median calculations, visualizations, and interpretation of the results.
+- **Mathieu Gelera** acquired and analyzed the national BLS unemployment data and developed the notebook and figures.
+- **Kavish Kartha** acquired and analyzed the 2025 ACS regional earnings data, developed its workflow and figure, assembled the initial report, and coordinated project integration.
+- **Shaffana Mustafa** acquired and analyzed national and regional ACS poverty data and created the snapshot and trend figures.
+- **Yu Han** developed the ACS PUMS college-major wage analysis, including data acquisition, cleaning, SQLite processing, weighted medians, and figures.
 
-We divided the empirical work by source and outcome. Mathieu worked on national unemployment over time, and the ACS lead worked on regional earnings for 2025. [Confirm the final report editing and submission responsibilities.]
+We divided the empirical work by source and outcome. The integrated report brings together each member’s original analysis and documents the common verification and reproduction steps.
 
-**Submission repository** · [MathieuGelera/education-economic-outcomes](https://github.com/MathieuGelera/education-economic-outcomes)
+[Project repository](https://github.com/MathieuGelera/education-economic-outcomes)
 
 <div style="break-after: page; page-break-after: always;"></div>
 
 ## Abstract
 
-We examined two economic outcomes by educational attainment in the United States. Our main analysis used Bureau of Labor Statistics (BLS) Current Population Survey (CPS) annual averages to compare unemployment rates among civilian labor-force participants age 25 and older from 2011 through 2024. The group with a bachelor's degree or higher had the lowest unemployment rate in all 14 years. Unemployment rates rose in all four education groups between 2019 and 2020. Our supporting analysis used the 2025 American Community Survey (ACS) 1-year estimates to compare median past-12-month earnings among people age 25 and older with earnings in the four Census regions. Median earnings increased across the five attainment categories in each region. The difference between the bachelor's-degree and high-school-graduate medians ranged from $27,123 in the South to $34,664 in the Northeast. The higher educational attainment groups also had lower poverty rates. These descriptive results show how unemployment and earnings varied by education across the populations and periods covered by each survey.
+Educational attainment and field of study provide different ways to describe variation in economic outcomes. We examined how unemployment, earnings, poverty, and wage and salary income varied across education groups, places, and periods in the United States. We scraped Bureau of Labor Statistics annual tables and processed Census American Community Survey detailed tables and public-use microdata with Python. From 2011 through 2024, adults with a bachelor’s degree or higher had the lowest national unemployment rate in every year. In 2025, the bachelor’s-minus-high-school median earnings gap ranged from $27,123 in the South to $34,664 in the Northeast. Poverty rates were highest among adults with less than a high school education in every observed year and geography. Among adults with at least a bachelor’s degree and positive wage income in 2024, the person-weighted median was $18,274.50 higher for the science and engineering group than for the comparison group. These comparisons document patterns across distinct survey populations and do not estimate the effect of educational choices.
 
 ## Introduction
 
-Unemployment rates and earnings describe different aspects of economic outcomes. The unemployment rate measures the share of the labor force that is unemployed. Median earnings describe the midpoint of the earnings distribution for a specified population. An education group can be compared on both measures, but the estimates answer different questions because the groups eligible to enter each calculation differ. The poverty rate shows the percentage of people whose income (or consumption) falls below a set poverty threshold. It looks at how many people in a group don't have enough money to cover basic needs
+An unemployment rate describes how common unemployment is among people in the labor force. Earnings describe income from work among people with earnings. Poverty is measured against an income threshold for the population for whom poverty status can be determined. These measures describe different parts of economic life, so a comparison on any one outcome leaves questions the others can help answer.
 
-Our primary question is how annual U.S. unemployment rates varied by educational attainment from 2011 through 2024 among labor-force participants age 25 and older. The national series lets us compare the ordering of rates across education groups as unemployment changed over time. Our supporting question is how median earnings varied by educational attainment across the Northeast, Midwest, South, and West Census regions in 2025 among people age 25 and older with earnings. A national earnings comparison can conceal regional variation in the dollar gap between bachelor’s-degree holders and high school graduates.
+Our overarching question is **how do economic outcomes in the United States vary by educational attainment, geographic region, and field of study?** We ask four questions.
+
+1. How did annual U.S. unemployment rates vary by educational attainment among civilian labor-force participants age 25 and older from 2011 through 2024?
+2. How did median earnings vary by educational attainment across the four Census regions in 2025 among people age 25 and older with earnings?
+3. How did national and regional poverty rates vary by educational attainment from 2011 through 2025, excluding 2020, among people age 25 and older for whom poverty status was determined?
+4. How did weighted median wage and salary income vary across college fields and science and engineering classifications in 2024 among adults age 25–64 with a bachelor’s degree or higher and positive wages?
+
+A national earnings comparison can conceal regional variation in the dollar gap between bachelor’s-degree holders and high school graduates. Field of study adds a comparison within the college-educated population. Together, the four analyses describe outcomes at several levels of education, across places, and among people with different fields of study. Each analysis retains its own survey population and measurement. We compare results descriptively across sources without linking individual records.
 
 ## Methods
 
 ### National unemployment by educational attainment, 2011–2024
 
-We used annual averages from the BLS Current Population Survey Table 7, which reports employment status for the civilian noninstitutional population age 25 and older. We used the published unemployment rate for each education group in the total population section of the table. The denominator for each rate is the civilian labor force in the given age and education group, consisting of employed and unemployed people. The four categories are less than a high school diploma, high school graduates with no college, some college or associate degree, and bachelor's degree and higher.
+We retrieved annual HTML tables from the Bureau of Labor Statistics (BLS) Current Population Survey (CPS), Table 7 [1–2]. We used the national total unemployment rate in each attainment group. Its denominator is the civilian labor force age 25 and older within that group. The four categories are less than a high school diploma, high school graduates with no college, some college or associate degree, and bachelor’s degree or higher. The high school category includes equivalency.
 
-The Python notebook fetched the annual HTML tables using the requests library and used pandas to extract the unemployment-rate row. Because the BLS table structure and column headers changed over time, it used separate extraction conditions for earlier and later tables while retaining the same educational categories. It combined the extracted rows and converted the rates to numeric percentages. The saved CSV contains one rate for each of the 56 expected year-by-education combinations, with no missing rates. Seaborn and Matplotlib was used to create a line chart and a bar chart. The line chart connects the published annual rates within each category. The bar chart summarizes the period with an arithmetic mean of the 14 annual rates in each category, giving each year equal weight. [BLS CPS Table 7, 2011 annual averages](https://www.bls.gov/cps/aa2011/cpsaat07.htm) · [BLS CPS Table 7, 2024 annual averages](https://www.bls.gov/cps/data/aa2024/cpsaat07.htm) · [BLS notebook](unemployment_analysis.ipynb)
+The Python notebook requests each annual page with a timeout and parses the first HTML table with pandas. It switches to the updated URL structure in 2023 and uses separate column-header rules for years before 2015 and from 2015 onward. It requires exactly one matching source column per group and checks that all 56 expected year-by-category combinations occur exactly once and contain rates between 0 and 100. We saved the rates to CSV. The line chart plots the annual published rates, and the period means give each year equal weight. [BLS notebook](unemployment_analysis.ipynb)
 
 ### Regional median earnings by educational attainment, 2025
 
-We downloaded detailed table B20004 from the U.S. Census Bureau's official 2025 American Community Survey (ACS) 1-year Summary File. The table measures median earnings in the past 12 months among people age 25 and older with earnings, in 2025 inflation-adjusted dollars. [2025 ACS Summary File](https://www.census.gov/programs-surveys/acs/data/summary-file.2025.html) · [2025 ACS table B20004](https://data.census.gov/table/ACSDT1Y2025.B20004)
+We downloaded detailed table B20004 from the official 2025 American Community Survey (ACS) 1-year Table-Based Summary File after a keyless API request returned a missing-key response [3–5]. The original download is bundled. B20004 reports median earnings in the past 12 months for people age 25 and older with earnings, in 2025 inflation-adjusted dollars.
 
-In Python, we selected the published records for the Northeast, Midwest, South, and West by their full-region Census geography IDs. We retained the totals across sexes for five categories: less than high school graduate, high school graduate (includes equivalency), some college or associate's degree, bachelor's degree, and graduate or professional degree. We reshaped the published estimates and 90% margins of error into one row per region and education category. We checked that each expected region ID appeared once in the source selection and that all 20 expected region-by-education combinations appeared exactly once in the reshaped data. We also verified that each estimate and margin of error was a nonnegative whole number, screening for missing values, symbolic annotations, and negative Census sentinel codes. For each region, we subtracted the median for high school graduates (including equivalency) from the median for people with a bachelor's degree. [2025 ACS accuracy documentation](https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/ACS_Accuracy_of_Data_2025.pdf#page=22) · [ACS source and processing notes](acs/README.md)
+We read the pipe-delimited file with pandas and selected the four full-region records, using Census IDs `0200000US1` through `0200000US4` for Northeast, Midwest, South, and West. We paired the published estimate and margin-of-error columns on lines 002–006 to obtain totals across sexes for five attainment groups: less than high school graduate, high school graduate (including equivalency), some college or associate’s degree, bachelor’s degree, and graduate or professional degree. We used the published region estimates directly.
 
-### National and Regional Poverty Rates by educational attainment, 2025 and over time from 2011-2024
-We used data from the US Census Bureau's ACS Survey, specifically the B17003 table, "Poverty Status in the Past 12 Months of Individuals by Sex by Educational Attainment." This information contained poverty rates for those over the ages of 25, nationally and region specific. The education groups are less than high school, atleast high school graduate, some college or associates, and bachelor's degrees or higher. 
-To look at trends over time, we got the data through the census api. 2020 is not included due to the Covid-19 pandemic. The data gives counts by below or above poverty level, sex, and education.  To get the poverty rate percent, we divide the total people below the poverty rate for both women and men, by the total sum of the counts for women and men. The ACS updates poverty thresholds every year based on family size and inflation, so rates can be compared across years.
+The workflow reshaped the data to one row per region and category and checked that each full-region ID and each of the 20 expected combinations occurred once. It rejected missing values, symbolic annotations, and negative Census sentinel values. We saved the validated estimates and margins of error to CSV and plotted the medians on a shared dollar scale with their published 90% margins of error. For each region we subtracted the high-school median from the bachelor’s median. [ACS workflow and acquisition notes](acs/README.md)
 
-### Annual wages by college major, 2024
+### National and regional poverty by educational attainment, 2011–2025
 
-We used the 2024 American Community Survey (ACS) 1-year Public Use Microdata Sample (PUMS) from the U.S. Census Bureau to examine how annual wages vary across college majors.
-The original dataset contained 3,422,888 observations. Using Python and pandas, we selected individuals aged 25–64 who held at least a bachelor's degree and reported positive wage income. We also checked for missing or invalid values. After cleaning, the final sample contained 570,081 observations.
-We grouped the first reported bachelor's degree fields into broader academic categories and adjusted wages to 2024 dollars. The cleaned data were stored in a SQLite database, and SQL was used to summarize sample sizes and population weights.
-We calculated weighted median annual wages using the ACS person-level survey weights. Two horizontal bar charts were created using Matplotlib to compare wages across selected college majors and between science and engineering degree holders and other degree holders.
+We used ACS 1-year detailed table B17003, which reports poverty status in the past 12 months for people age 25 and older for whom poverty status was determined [6–7]. The snapshot comes from the 2025 Summary File. The historical workflow queries the Census API for national and full-region counts and saves the computed rates. We excluded 2020 because the Census Bureau did not release standard ACS 1-year estimates for that year. It released experimental estimates based on the data it collected.
+
+Within each area and education group, we summed male and female counts below poverty and counts at or above poverty. We divided the below-poverty count by the sum of both counts and multiplied by 100. The four categories are less than high school graduate, high school graduate including equivalency, some college or associate degree, and bachelor’s degree or higher. The source readers check the expected geography IDs, integer count fields and positive denominators. The saved CSV is checked for 280 unique observations spanning 14 years, five areas, and four education groups, with rates between 0 and 100. The 2025 regional bars use a shared scale, and the trend lines break at 2020. The plots show point estimates. [Snapshot workflow](poverty.py) · [Historical workflow](poverty_trend.py)
+
+### Wage and salary income by college field, 2024
+
+We used the official national 2024 ACS 1-year Public Use Microdata Sample (PUMS) person archive [8–9]. The notebook reads seven needed fields from the bulk ZIP and caches the selected columns. An authenticated state-level API route is also available. The bulk file contained 3,422,888 records. Restricting ages to 25–64 left 1,687,605. Requiring at least a bachelor’s degree left 668,788, and requiring positive wage and salary income left 570,081. Checks for usable degree codes, positive person weights and adjustment factors, and a usable science and engineering flag retained all 570,081.
+
+We converted wage and salary income to 2024 dollars using `WAGP × ADJINC / 1,000,000`. This wage measure excludes self-employment income. We grouped the first reported field of degree (`FOD1P`) by code prefix for the major-field comparison. The separate two-group comparison uses the Census NSF science and engineering flag (`SCIENGP`). We stored the cleaned records in SQLite and used SQL to aggregate group counts and person weights. To calculate a weighted median, we sorted wages in each group and selected the first value where cumulative `PWGTP` reached at least half the group’s total weight. We checked that both summaries accounted for the full cleaned sample and saved them to CSV. Horizontal bars compare weighted medians, with 16 of the 17 field groups shown in the major chart because it excludes the residual “Other fields” group. [PUMS notebook](STA141B_Project_Major_Earnings.ipynb)
 
 ## Results
 
-### National unemployment by educational attainment, 2011–2024
+### National unemployment by educational attainment
 
-Figure 1 shows the same ordering in each of the 14 years. The unemployment rate was highest for adults with less than a high school diploma, followed by high school graduates with no college, those with some college or an associate degree, and those with a bachelor's degree or higher. This relationship between educational attainment and unemployment was consistent throughout the study period. All four rates increased from 2019 to 2020. The rate for adults with less than a high school diploma rose from 5.4% to 11.7%, while the rate for adults with a bachelor's degree or higher rose from 2.1% to 4.8%. By 2024, the rates for these two groups were 6.2% and 2.3%, respectively. All four 2024 rates were below their 2020 values. The unemployment-rate gap between adults without a high school diploma and those with a bachelor’s degree or higher narrowed from 9.8 percentage points in 2011 to 3.3 points in 2019. It widened to 6.9 points in 2020 and stood at 3.9 points in 2024.
+Figure 1 shows the same ordering in every year: the highest unemployment rate was for the less-than-high-school group and the lowest was for the bachelor’s-or-higher group. All four rates rose from 2019 to 2020, with increases ranging from 2.7 to 6.3 percentage points, and all four were below their 2020 values by 2024. The high-school and some-college groups dipped in 2023, although all four rates were higher in 2024 than in 2022.
 
-![Four lines showing annual U.S. unemployment rates by educational attainment from 2011 to 2024.](plots/unemployment_by_education.png)
+The unemployment-rate gap between adults without a high school diploma and those with a bachelor’s degree or higher narrowed from 9.8 percentage points in 2011 to 3.3 points in 2019. It widened to 6.9 points in 2020 and stood at 3.9 points in 2024. Giving each year equal weight, the four group means were 8.34%, 5.82%, 4.86%, and 2.94%, respectively, in order of increasing attainment. The difference between the first and last means was 5.40 percentage points.
 
-**Figure 1. Annual U.S. unemployment rates by educational attainment, 2011–2024.** Rates are percentages of the civilian labor force age 25 and older within each education group. The legend's “High school” category refers to graduates with no college. Source is BLS CPS annual averages, Table 7.
+![Annual unemployment rates by educational attainment](plots/unemployment_by_education.png)
 
-Figure 2 puts the annual differences on a single scale. From lowest to highest educational attainment, the equally weighted means of the annual rates were 8.34%, 5.82%, 4.86%, and 2.94%. The difference between the averages for the lowest and highest attainment groups was 5.40 percentage points.
+**Figure 1. Annual U.S. unemployment rates by educational attainment, 2011–2024.** Percent of the civilian labor force age 25 and older within each education group. “High school” denotes graduates with no college. Source is BLS CPS annual averages, Table 7 [1].
 
-![Four bars showing the mean of the annual unemployment rates by educational attainment.](plots/average_unemployment_by_education.png)
+### Regional median earnings by educational attainment
 
-**Figure 2. Mean annual U.S. unemployment rates by educational attainment, 2011–2024.** Each bar averages 14 annual rates for a civilian labor-force group age 25 and older, with equal weight per year. Source is BLS CPS annual averages, Table 7.
+Median earnings increased across the five attainment groups in every Census region (Figure 2). The Northeast had the highest bachelor’s median ($77,376), while the West had the highest high-school median ($43,489) and graduate or professional degree median ($101,495). Table 1 shows that the bachelor’s-minus-high-school difference was largest in the Northeast and smallest in the South.
 
-### Regional median earnings by educational attainment, 2025
+![Median earnings and published margins of error by region](acs/regional_earnings_2025.png)
 
-Median earnings rose across the five education categories in each region (Figure 3). The Northeast had the highest bachelor's-degree median ($77,376). The West had the highest high-school-graduate median ($43,489) and the highest graduate or professional degree median ($101,495). The bachelor's-minus-high-school median difference exceeded $27,000 in every region and was largest in the Northeast and smallest in the South (Table 1).
+**Figure 2. Median earnings by educational attainment and Census region, 2025.** Earnings refer to the past 12 months among people age 25 and older with earnings, in 2025 inflation-adjusted dollars. Points show published medians and horizontal bars show their 90% margins of error. Panels share a dollar scale. Source is ACS 1-year B20004 [3–5].
 
-![Four Census region panels showing median earnings and 90% margins of error across five education categories.](acs/regional_earnings_2025.png)
+**Table 1. Bachelor’s and high-school median earnings by Census region, 2025.** Estimates cover people age 25 and older with earnings and are reported in 2025 inflation-adjusted dollars. High school includes equivalency. Source is ACS 1-year B20004 [3].
 
-**Figure 3. Median earnings by educational attainment and Census region, 2025.** Estimates cover earnings in the past 12 months among people age 25 and older with earnings. All four panels share a scale in 2025 inflation-adjusted dollars. Points mark published medians and horizontal bars show their 90% margins of error. “High school graduate” includes equivalency. Source is the U.S. Census Bureau, 2025 ACS 1-year detailed table B20004.
-
-**Table 1. Bachelor's-degree and high-school-graduate median earnings by Census region, 2025.** Differences equal the bachelor's median minus the high school median. Figures are in 2025 inflation-adjusted dollars for people age 25 and older with earnings. Source is the U.S. Census Bureau, 2025 ACS 1-year detailed table B20004.
-
-| Census region | High school median | Bachelor's median | Difference |
+| Census region | High-school median | Bachelor’s median | Bachelor’s minus high school |
 | --- | ---: | ---: | ---: |
 | Northeast | $42,712 | $77,376 | $34,664 |
 | Midwest | $41,585 | $69,867 | $28,282 |
 | South | $40,210 | $67,333 | $27,123 |
 | West | $43,489 | $76,851 | $33,362 |
 
-The ACS error bars apply to the individual medians. Table 1 reports differences between point estimates, whose uncertainty would require a separate calculation. Error-bar overlap alone cannot establish statistical significance. The published earnings figures use a common dollar year and lack a regional cost-of-living adjustment, so comparisons describe earnings in dollars rather than differences in purchasing power.
+The margins of error apply to individual medians. We did not estimate uncertainty for the differences, so Figure 2 does not establish which regional gaps differ statistically. A common dollar year accounts for inflation over time, while regional purchasing power remains outside the analysis.
 
-### National and Regional Poverty Rates by educational attainment, 2025 and over time from 2011-2024
-Poverty rate trends across the four educational levels were consistent nationally, and when looking at region specific in 2025. People over the age of 25 with less than a high school degree had the highest poverty rates, from 19-25%. High School graduates had the second highest poverty rates, ranging from 13-14%, followed by those with some college education or associated degrees. The lowest poverty rates were for those with a bachelors degree or higher, hovering near 4%. All 4 regions did have similar trends, however the West did have lower poverty rates (19.7%) for those with less than high school, that compared to the other 3 regions and nationally which range from 23.4 to 25.8%. One possible explanation could be that because the west census region also has has higher baseline paychecks due to the higher number of metro hubs for jobs and economic opportunities. There's one poverty cut off used nationally across all regions, and because of the higher wages, many people in the west could be below this threshold even if daily expenses are hard to meet.
+### National and regional poverty by educational attainment
 
-![ U.S. poverty rates by educational attainment in 2025.](poverty_national.png)
+In 2025, poverty rates across the nation and four regions ranged from 19.7% to 25.8% for people with less than a high school education, 13.4% to 15.0% for high school graduates, 9.4% to 9.9% for people with some college or an associate degree, and 4.0% to 4.9% for people with a bachelor’s degree or higher. In Figure 3 the West’s less-than-high-school rate was 19.7%, compared with 23.9% to 25.8% in the other three regions. We did not test explanations for that difference.
 
+![Regional poverty rates by education in 2025](poverty_by_region.png)
 
-**Figure 4. U.S. poverty rate by educational attainment, 2025.** Rates are the share of people age 25 and older below the poverty level within each education group. Source is the U.S. Census Bureau, 2025 ACS 1-year detailed table B17003.
+**Figure 3. Poverty rate by educational attainment and Census region, 2025.** Percent below poverty within each education group, among people age 25 and older for whom poverty status was determined. Source is ACS 1-year B17003 [6].
 
-![Four Census region panels showing poverty rates by educational attainment in 2025.](poverty_by_region.png)
+The national series (Figure 4) shows that attainment groups retained their ordering throughout the observed period. The same ordering held within each of the four regions in every observed year. The 2025 national rates were 23.4%, 14.2%, 9.7%, and 4.6% in order of increasing attainment.
 
+![National poverty trends with a break at 2020](poverty_trend_national.png)
 
-**Figure 5. Poverty rate by educational attainment and Census region, 2025.** All panels share the same scale. Source is the U.S. Census Bureau, 2025 ACS 1-year detailed table B17003.
+**Figure 4. U.S. poverty rate by educational attainment, 2011–2025.** Percent below poverty within each education group for people age 25 and older for whom poverty status was determined. The line breaks at 2020 because standard ACS 1-year estimates were unavailable. Source is ACS 1-year B17003 [6–7].
 
- Additionally, we looked at these trends over time, from 2011-2024. The 2020 data was not conducted due to the pandemic. Looking at the trends over time, it corroborates our findings that the more education levels a person over the age of 25 attains, the lower the average poverty rate. 
- 
- ![ U.S. poverty rates by educational attainment from 2011 to 2025.](poverty_trend_national.png)
+### Wage and salary income by college field
 
-**Figure 6. U.S. poverty rate by educational attainment, 2011–2025.** Rates are the share of people age 25 and older below the poverty level within each education group.Source is the U.S. Census Bureau, ACS 1-year detailed table B17003.
+Among the fields displayed in Figure 5, engineering had the highest weighted median at $113,708.00, followed by computing and information at $106,601.25 and engineering technologies at $101,525.00. Mathematics and statistics had a median of $93,403.00. Education and fine arts had the lowest displayed medians, both $60,915.00. These comparisons show variation within the population that completed at least a bachelor’s degree.
 
-![ Regional poverty rate trends by educational attainment from 2011 to 2025.](poverty_trend_by_region.png)
+![Weighted median wages by selected college fields](major_wages.png)
 
-**Figure 7. Poverty rate by educational attainment and Census region, 2011–2025.** All panels share the same scale. 2020 is excluded because standard ACS 1-year estimates were not released. Source is the U.S. Census Bureau, ACS 1-year detailed table B17003.
+**Figure 5. Weighted median annual wage and salary income by selected first reported degree field, 2024.** Estimates are in 2024 dollars for adults age 25–64 with at least a bachelor’s degree and positive wages who passed the analysis filters. The residual “Other fields” group is omitted. Source is ACS 1-year PUMS [8–9].
 
-### Annual wages by college major, 2024
+Figure 6 shows a weighted median of $91,372.50 for the science and engineering group and $73,098.00 for other degrees. The difference was $18,274.50, or 25% of the comparison median. We did not estimate replicate-weight uncertainty or adjust for differences in hours, weeks worked, occupation, experience, or geography.
 
-Engineering had the highest weighted median annual wages among the selected fields at $113,708, followed by computing and information at $106,601 and engineering technologies at $101,525. Mathematics and statistics also had relatively high median wages at $93,403. Education and fine arts had the lowest median wages, both at $60,915.<img width="1978" height="1653" alt="major_wages" src="https://github.com/user-attachments/assets/4b4633a5-f230-4b84-b7d9-cbdd7e030e32" />
-The results suggest that economic outcomes vary not only by educational attainment but also by field of study.
-Science and engineering degree holders had weighted median annual wages of approximately $91,372, compared with $73,098 for other degree holders. This represents a difference of approximately $18,274, or 25%.<img width="1972" height="577" alt="degree_group_wages" src="https://github.com/user-attachments/assets/645da8fa-7db5-4810-98db-1ce630306421" />
-However, these differences do not necessarily reflect the direct effect of college major on wages. Other factors, such as work experience, occupation, location, and working hours, may also explain the differences. The analysis is limited to individuals with positive wage income.
+![Weighted median wages by NSF science and engineering flag](degree_group_wages.png)
+
+**Figure 6. Weighted median annual wage and salary income by science and engineering status, 2024.** Estimates use the NSF field-of-degree flag and are in 2024 dollars for adults age 25–64 with at least a bachelor’s degree, positive wages, and valid analysis fields. Source is ACS 1-year PUMS [8–9].
 
 ## Summary
 
-The BLS series shows that the national ordering of unemployment rates across four education groups persisted from 2011 through 2024, including when all four rates rose in 2020. The ACS analysis shows a second pattern: in 2025, median earnings among people with earnings increased with attainment in each of the four Census regions, while the size of the bachelor's-to-high-school median gap varied across regions. It also shows how poverty rates were lower across educational groups with high educational attainment. 
+The strongest common result is the persistence of the ordering across education groups. Groups with more schooling had lower unemployment rates throughout the BLS period and lower poverty rates in every available year and geography. Regional earnings medians also rose across attainment categories, while the size of the bachelor’s-to-high-school gap depended on the region. The major comparison shows that meaningful wage differences remain within the college-educated population.
 
-The analyses complement each other by examining national unemployment over time among civilian labor-force participants age 25 and older and regional earnings in a single year among people age 25 and older with earnings. The CPS groups bachelor's and advanced degrees together, while the ACS separates bachelor's degrees from graduate or professional degrees. The ACS high school category explicitly includes equivalency, and the BLS comparison uses high school graduates with no college. The comparisons describe published group estimates. They cannot isolate the causal effect of education on either outcome.
+Each result describes a different population. The CPS unemployment denominator is the civilian labor force. The ACS earnings and poverty tables cover, respectively, people with earnings and people for whom poverty status was determined. The PUMS analysis further restricts age, degree attainment and wage income, and its wage measure excludes self-employment income. The CPS and poverty comparisons combine bachelor’s and advanced degrees, while regional earnings separates them. Regional earnings are unadjusted for cost of living, and differences in work intensity, experience, or occupation could contribute to the wage patterns. The evidence supports descriptive comparisons of published or weighted group estimates across these settings. It does not establish that changing a person’s education, region, or field would produce the observed differences.
 
 ## References
 
-- U.S. Bureau of Labor Statistics. *Current Population Survey, annual averages, Table 7. Employment status of the civilian noninstitutional population 25 years and over by educational attainment, sex, race, and Hispanic or Latino ethnicity*, 2011–2024. The notebook records the source URL for each year. [2011 table](https://www.bls.gov/cps/aa2011/cpsaat07.htm) · [2024 table](https://www.bls.gov/cps/data/aa2024/cpsaat07.htm) · [Notebook](sta141b_project_mjg.ipynb)
-- U.S. Bureau of Labor Statistics. *Current Population Survey concepts and definitions*. [Definitions](https://www.bls.gov/cps/definitions.htm)
-- U.S. Census Bureau. *2025 American Community Survey 1-year estimates, detailed table B20004*. [Table B20004](https://data.census.gov/table/ACSDT1Y2025.B20004) · [2025 variable metadata](https://api.census.gov/data/2025/acs/acs1/groups/B20004.html)
-- U.S. Census Bureau. *2025 ACS 1-year Table-Based Summary File*. The B20004 data file was retrieved December 9, 2026. [Summary File documentation](https://www.census.gov/programs-surveys/acs/data/summary-file.2025.html) · [Original data download](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b20004.dat) · [Regional geography file](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/Geos20251YR.txt)
-- U.S. Census Bureau. *American Community Survey Accuracy of the Data (2025).* [Margins of error, PDF page 22](https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/ACS_Accuracy_of_Data_2025.pdf#page=22)
-- - U.S. Census Bureau. *2024 American Community Survey 1-year Public Use Microdata Sample (PUMS).* https://www.census.gov/programs-surveys/acs/microdata/documentation/2024.html
-- U.S. Census Bureau. *2024 ACS PUMS Variable Definitions.* https://api.census.gov/data/2024/acs/acs1/pums/variables.html
-- U.S. Census Bureau. *2024 ACS PUMS Person-Level Data.* https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_pus.zip
+1. U.S. Bureau of Labor Statistics. *Current Population Survey annual averages, Table 7: Employment status of the civilian noninstitutional population 25 years and over by educational attainment, sex, race, and Hispanic or Latino ethnicity*, 2011–2024. [2011 table](https://www.bls.gov/cps/aa2011/cpsaat07.htm) · [2024 table](https://www.bls.gov/cps/data/aa2024/cpsaat07.htm)
+2. U.S. Bureau of Labor Statistics. [*Current Population Survey concepts and definitions*](https://www.bls.gov/cps/definitions.htm).
+3. U.S. Census Bureau. *2025 ACS 1-year detailed table B20004*. [Table](https://data.census.gov/table/ACSDT1Y2025.B20004) · [Variable metadata](https://api.census.gov/data/2025/acs/acs1/groups/B20004.html)
+4. U.S. Census Bureau. *2025 ACS 1-year Table-Based Summary File*. [Documentation](https://www.census.gov/programs-surveys/acs/data/summary-file.2025.html) · [Geography file](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/Geos20251YR.txt)
+5. U.S. Census Bureau. [*American Community Survey Accuracy of the Data (2025)*](https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/ACS_Accuracy_of_Data_2025.pdf#page=22).
+6. U.S. Census Bureau. *ACS 1-year detailed table B17003: Poverty status in the past 12 months of individuals by sex by educational attainment*. [2025 variable metadata](https://api.census.gov/data/2025/acs/acs1/groups/B17003.html) · [2025 Summary File download](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17003.dat)
+7. U.S. Census Bureau. [*American Community Survey 1-Year Data, 2020*](https://www.census.gov/data/developers/data-sets/acs-1year/2020.html).
+8. U.S. Census Bureau. *2024 ACS 1-year Public Use Microdata Sample*. [Documentation](https://www.census.gov/programs-surveys/acs/microdata/documentation/2024.html) · [U.S. person archive](https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_pus.zip)
+9. U.S. Census Bureau. *2024 ACS PUMS data dictionary and variable definitions*. [Data dictionary](https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMS_Data_Dictionary_2024.pdf) · [API variables](https://api.census.gov/data/2024/acs/acs1/pums/variables.html)
 
 ## List of Figures and Tables
 
 - **Figure 1.** [Annual U.S. unemployment rates by educational attainment, 2011–2024](plots/unemployment_by_education.png)
-- **Figure 2.** [Mean annual U.S. unemployment rates by educational attainment, 2011–2024](plots/average_unemployment_by_education.png)
-- **Figure 3.** [Median earnings by educational attainment and Census region, 2025](acs/regional_earnings_2025.png)
--**Figure 4**[ U.S. poverty rates by educational attainment in 2025.](poverty_national.png)
-- **Figure 5** [Regional poverty rates by educational attainment in 2025.](poverty_by_region.png)
-- **Figure 6** [ U.S. poverty rates by educational attainment from 2011 to 2025.](poverty_trend_national.png)
-- **Figure 7**[ Regional poverty rate trends by educational attainment from 2011 to 2025.](poverty_trend_by_region.png)
-
-- 
-- 
-- **Table 1.** Bachelor's-degree and high-school-graduate median earnings by Census region, 2025
+- **Figure 2.** [Median earnings by educational attainment and Census region, 2025](acs/regional_earnings_2025.png)
+- **Figure 3.** [Poverty rate by educational attainment and Census region, 2025](poverty_by_region.png)
+- **Figure 4.** [U.S. poverty rate by educational attainment, 2011–2025](poverty_trend_national.png)
+- **Figure 5.** [Weighted median annual wage and salary income by selected first reported degree field, 2024](major_wages.png)
+- **Figure 6.** [Weighted median annual wage and salary income by science and engineering status, 2024](degree_group_wages.png)
+- **Table 1.** Bachelor’s and high-school median earnings by Census region, 2025
