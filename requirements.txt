@@ -1,0 +1,7 @@
+-r acs/requirements.txt
+numpy==2.2.6
+seaborn==0.13.2
+requests==2.32.5
+lxml==6.0.2
+nbconvert==7.16.6
+ipykernel==6.30.1
