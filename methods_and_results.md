@@ -1,15 +1,18 @@
-# Unemployment rates by educational background
+# Unemployment rates by educational attainment
 
 ## Methods
-We used annual average data from the U.S. Bureau of Labor Statistics (BLS) Current Population Survey (CPS) Table 7: Employment status of civilian noninstitutional population 25 years and over by educational attainment. These tables provide annual unemployment rates by education level for workers aged 25 and older. We collected data from 2011 to 2024 using the B:S annual HTML tables.
 
-In Python, we used the requests library to retrieve each year's HTML table and pandas.read_html() to extract the required data. Because the BLS table format has changed over time, we used separate conditions for extracting data for older and newer tables while maintaining four educational background categories: less than high school, high school graduates with no college, some college or associate degree, and bachelor's degree and higher. We combined the annual results into a single DataFrame and converted the unemployment rates into numeric values. Using Seaborn and Matplotlib, we then created a line graph to compare annual unemployment rates across the four categories and a bar chart to compare their average rates over the entire range of study.
+We used U.S. Bureau of Labor Statistics (BLS) Current Population Survey Table 7 annual averages for 2011–2024. Within each education group, the unemployment rate is the percentage of civilian labor-force participants age 25 and older who were unemployed. We retained four published totals: less than a high school diploma, high school graduates with no college, some college or associate degree, and bachelor’s degree or higher. [BLS Table 7, 2011](https://www.bls.gov/cps/aa2011/cpsaat07.htm) · [BLS Table 7, 2024](https://www.bls.gov/cps/data/aa2024/cpsaat07.htm)
+
+The Python notebook retrieves the annual HTML tables with Requests and parses them with pandas. The scraper accounts for changes in both the URL and multilevel column headers. It requires one matched source column per group, validates the complete 56-row grid and checks that each rate is between 0 and 100. We saved the rates as a CSV and used Seaborn and Matplotlib for the annual trend chart and a bar chart of the period averages. Each year has equal weight in the averages.
 
 ## Results
-Unemployment rates were consistently higher for workers with lower levels of educational background throughout the 2011 to 2024 period. In 2011, the unemployment rate was 14.1% for people with less than a high school diploma, compared to 4.3% for those with a bachelor's degree or higher. By 2019, the unemployment rates decreased to 5.4% and 2.1% respectively.
 
-There was a spike in unemployment rates across all four categories in 2020, coinciding with the COVID-19 outbreak. The unemployment rate rose to 11.7% for those with less than a high school education and 4.8% for those with a bachelor's degree and higher. Following years saw a decrease in unemployment rate, though they began to increase again between 2022 and 2024. Throughout the 14 year period, the differences between educational backgrounds was clear, where higher educational attainment generally had lower unemployment rates.
+The rates were ordered from highest to lowest unemployment across the four attainment groups in every year. All four rates rose between 2019 and 2020 and fell below their 2020 values by 2024. The high-school and some-college groups dipped in 2023, then rose in 2024. All four rates were higher in 2024 than in 2022.
 
-## Figure Captions
-- **[Figure 1](plots/unemployment_by_education.png).** Annual unemployment rates by educational attainment in the United States, 2011–2024. Lines represent the annual average unemployment rate for each of four education categories. Source: U.S. Bureau of Labor Statistics, Current Population Survey, Table 7.
-- **[Figure 2](plots/average_unemployment_by_education.png).** Average annual unemployment rates by educational attainment in the United States, 2011–2024. Bars represent the average of the annual unemployment rates for each education category across the study period. Source: U.S. Bureau of Labor Statistics, Current Population Survey, Table 7.
+The gap between the lowest- and highest-attainment groups narrowed from 9.8 percentage points in 2011 to 3.3 in 2019, widened to 6.9 in 2020, and stood at 3.9 in 2024. The four period averages were 8.34%, 5.82%, 4.86%, and 2.94%, a difference of 5.40 percentage points between the lowest- and highest-attainment groups.
+
+## Figures
+
+- [Annual unemployment rates by educational attainment](plots/unemployment_by_education.png)
+- [Equally weighted averages of the annual rates](plots/average_unemployment_by_education.png)
