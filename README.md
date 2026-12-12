@@ -29,6 +29,9 @@ The notebook uses the following Python libraries:
 - `requests`
 - `seaborn`
 - `matplotlib`
+- `os`
+- `io.StringIO`
+Note: os and io are included in Python's standard library and do not need to be installed separately.
 
 ## Running the Project
 1. Clone or download this repository.
