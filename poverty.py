@@ -25,19 +25,24 @@ COUNT_LINES = [start + offset for start in COUNT_STARTS for offset in range(4)]
 
 
 def summary_url(year):
-    """Return the table-based Summary File URL used by recent releases."""
+    """Return the table-based or prototype Summary File URL."""
+    directory = "prototype" if year in (2018, 2019) else "table-based-SF/data"
     return (
         f"https://www2.census.gov/programs-surveys/acs/summary_file/{year}/"
-        f"table-based-SF/data/1YRData/acsdt1y{year}-b17003.dat"
+        f"{directory}/1YRData/acsdt1y{year}-b17003.dat"
     )
 
 
 def read_summary(source, year):
     """Read a local Census download or its official URL."""
     frame = pd.read_csv(source, sep="|", dtype=str, keep_default_na=False)
+    frame = frame.rename(columns={"#GEO_ID": "GEO_ID"})
     ids = frame["GEO_ID"]
     selected = frame.loc[ids.eq("0100000US") | ids.str.startswith("0200000US")]
+    # The 2018 prototype puts E after the line number.
     columns = {f"B17003_E{line:03d}": line for line in COUNT_LINES}
+    if year == 2018:
+        columns = {f"B17003_{line:03d}E": line for line in COUNT_LINES}
     return rates_from_counts(selected.set_index("GEO_ID").rename(columns=columns), year)
 
 

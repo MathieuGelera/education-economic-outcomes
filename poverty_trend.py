@@ -82,7 +82,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--refresh", action="store_true", help="Reacquire the full API series")
-    mode.add_argument("--check-summary", nargs="+", type=int, choices=[2022, 2023, 2024, 2025],
+    mode.add_argument("--check-summary", nargs="+", type=int, choices=[2018, 2019, 2021, 2022, 2023, 2024, 2025],
                       help="Compare recent table-based downloads with the saved series")
     args = parser.parse_args()
     if args.refresh:

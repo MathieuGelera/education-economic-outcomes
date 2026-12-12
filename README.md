@@ -60,7 +60,7 @@ python poverty_trend.py
 python poverty.py --source /path/to/acsdt1y2025-b17003.dat
 
 # Optional online comparison against recent official table-based downloads
-python poverty_trend.py --check-summary 2022 2023 2024 2025
+python poverty_trend.py --check-summary 2018 2019 2021 2022 2023 2024 2025
 ```
 
 Refreshing the entire 2011–2025 trend (excluding 2020) requires a [Census API key](https://api.census.gov/data/key_signup.html). Configure it in your shell without putting it in a file tracked by Git. For example, in Bash:
@@ -72,7 +72,7 @@ python poverty_trend.py --refresh
 unset CENSUS_API_KEY
 ```
 
-The refresh needs Internet access and replaces the CSV only after validating all years. The table-based comparison verifies the four recent years separately. Older Census releases use different download layouts, so the full refresh uses the API.
+The refresh needs Internet access and replaces the CSV only after validating all years. The Summary File comparison verifies 2018–2019 from Census prototype downloads and 2021–2025 from the regular table-based files. The full refresh uses the API.
 
 ### ACS PUMS college-field wages
 
