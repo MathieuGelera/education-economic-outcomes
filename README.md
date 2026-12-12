@@ -13,7 +13,7 @@ UC Davis STA 141B, Fall 2026. The [integrated report](final_report_draft.md) ask
 
 ## Setup
 
-Run these commands from the repository root using Python 3.11 and a POSIX shell. The requirements include the Jupyter execution tools, kernel, and HTML parser.
+Run these commands from the repository root using Python 3.11 and a POSIX shell. The requirements include the Jupyter execution tools, kernel, and HTML parser. The notebooks also use standard-library modules such as `os`, `io` (including `StringIO`), and `sqlite3`, which require no separate installation.
 
 ```sh
 python3.11 -m venv .venv

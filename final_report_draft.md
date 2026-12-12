@@ -1,6 +1,6 @@
 # Educational Background and Economic Outcomes in the United States
 
-**STA 141B, Fall 2026**
+**STA 141B, Fall 2026 · Final Project Report**
 
 **University of California, Davis**
 
