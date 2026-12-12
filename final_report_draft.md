@@ -19,7 +19,7 @@ We divided the empirical work by source and outcome. Mathieu worked on national 
 
 ## Abstract
 
-We examined two economic outcomes by educational attainment in the United States. Our main analysis used Bureau of Labor Statistics (BLS) Current Population Survey (CPS) annual averages to compare unemployment rates among civilian labor-force participants age 25 and older from 2011 through 2024. The group with a bachelor's degree or higher had the lowest unemployment rate in all 14 years. Unemployment rates rose in all four education groups between 2019 and 2020. Our supporting analysis used the 2025 American Community Survey (ACS) 1-year estimates to compare median past-12-month earnings among people age 25 and older with earnings in the four Census regions. Median earnings increased across the five attainment categories in each region. The difference between the bachelor's-degree and high-school-graduate medians ranged from $27,123 in the South to $34,664 in the Northeast. These descriptive results show how unemployment and earnings varied by education across the populations and periods covered by each survey.
+We examined two economic outcomes by educational attainment in the United States. Our main analysis used Bureau of Labor Statistics (BLS) Current Population Survey (CPS) annual averages to compare unemployment rates among civilian labor-force participants age 25 and older from 2011 through 2024. The group with a bachelor's degree or higher had the lowest unemployment rate in all 14 years. Unemployment rates rose in all four education groups between 2019 and 2020. Our supporting analysis used the 2025 American Community Survey (ACS) 1-year estimates to compare median past-12-month earnings among people age 25 and older with earnings in the four Census regions. Median earnings increased across the five attainment categories in each region. The difference between the bachelor's-degree and high-school-graduate medians ranged from $27,123 in the South to $34,664 in the Northeast. The higher educational attainment groups also had lower poverty rates. These descriptive results show how unemployment and earnings varied by education across the populations and periods covered by each survey.
 
 ## Introduction
 
@@ -142,7 +142,7 @@ The analyses complement each other by examining national unemployment over time 
 -**Figure 4**[ U.S. poverty rates by educational attainment in 2025.](poverty_national.png)
 - **Figure 5** [Regional poverty rates by educational attainment in 2025.](poverty_by_region.png)
 - **Figure 6** [ U.S. poverty rates by educational attainment from 2011 to 2025.](poverty_trend_national.png)
-- **Figure 7** ![ Regional poverty rate trends by educational attainment from 2011 to 2025.](poverty_trend_by_region.png)
+- **Figure 7**[ Regional poverty rate trends by educational attainment from 2011 to 2025.](poverty_trend_by_region.png)
 
 - 
 - 
