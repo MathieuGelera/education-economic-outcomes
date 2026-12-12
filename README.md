@@ -72,7 +72,7 @@ python poverty_trend.py --refresh
 unset CENSUS_API_KEY
 ```
 
-The refresh needs Internet access and replaces the CSV only after validating all years. The Summary File comparison verifies 2018–2019 from Census prototype downloads and 2021–2025 from the regular table-based files. The full refresh uses the API.
+The refresh needs Internet access and replaces the CSV only after validating all years and generating the plots. Run `python -m unittest discover -s tests -v` to check API geography handling and CSV preservation using mock responses without credentials. The Summary File comparison verifies 2018–2019 from Census prototype downloads and 2021–2025 from the regular table-based files. The full refresh uses the API.
 
 ### ACS PUMS college-field wages
 

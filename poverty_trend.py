@@ -2,6 +2,8 @@
 
 import argparse
 import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pandas as pd
 import requests
@@ -17,28 +19,52 @@ CSV = ROOT / "poverty_over_time.csv"
 API_COLUMNS = {f"B17003_{line:03d}E": line for line in COUNT_LINES}
 
 
+def parse_api_counts(data, geography):
+    """Validate Census geography codes and normalize them to Summary File IDs."""
+    field = "us" if geography == "us:1" else "region"
+    if not isinstance(data, list) or not data or not all(
+        isinstance(row, list) for row in data
+    ):
+        raise ValueError("Expected a Census API table")
+    header, *rows = data
+    expected_columns = {*API_COLUMNS, "NAME", field}
+    if len(header) != len(expected_columns) or set(header) != expected_columns:
+        raise ValueError("Unexpected Census API columns")
+    if any(len(row) != len(header) for row in rows):
+        raise ValueError("Malformed Census API row")
+    part = pd.DataFrame(rows, columns=header)
+    if field == "us":
+        if part[field].tolist() != ["1"] or part["NAME"].tolist() != ["United States"]:
+            raise ValueError("Expected one United States row with us code 1")
+        part["GEO_ID"] = "0100000US"
+    else:
+        expected = {code[-1]: name for code, name in AREAS.items() if code.startswith("020")}
+        if len(part) != len(expected) or set(part[field]) != set(expected):
+            raise ValueError("Expected one row for each Census region code 1 through 4")
+        for code, name in part[[field, "NAME"]].itertuples(index=False, name=None):
+            if name not in (expected[code], f"{expected[code]} Region"):
+                raise ValueError(f"Unexpected Census region name for code {code}")
+        part["GEO_ID"] = "0200000US" + part[field]
+    return part.set_index("GEO_ID").rename(columns=API_COLUMNS)
+
+
 def refresh_from_api(key):
     """Fetch and validate every year before replacing the processed CSV."""
     frames = []
     with requests.Session() as session:
         for year in YEARS:
             parts = []
-            for geography, field, prefix in [
-                ("us:1", "us", "0100000US"),
-                ("region:*", "region", "0200000US"),
-            ]:
+            for geography in ("us:1", "region:*"):
                 try:
                     response = session.get(
                         f"https://api.census.gov/data/{year}/acs/acs1",
-                        params={"get": ",".join(API_COLUMNS), "for": geography, "key": key},
+                        params={"get": ",".join(["NAME", *API_COLUMNS]), "for": geography, "key": key},
                         timeout=(10, 60),
                     )
                     response.raise_for_status()
                     data = response.json()
-                    part = pd.DataFrame(data[1:], columns=data[0])
-                    part["GEO_ID"] = prefix + part[field]
-                    parts.append(part.set_index("GEO_ID").rename(columns=API_COLUMNS))
-                except (requests.RequestException, ValueError, KeyError, IndexError):
+                    parts.append(parse_api_counts(data, geography))
+                except (requests.RequestException, ValueError, TypeError):
                     # Request exceptions can contain the credential in the URL.
                     raise ValueError(f"Census API request failed for {year}, {geography}") from None
             frames.append(rates_from_counts(pd.concat(parts), year))
@@ -91,7 +117,6 @@ def main():
             parser.error("--refresh requires CENSUS_API_KEY")
         trend = refresh_from_api(key)
         validate_rates(trend, YEARS)
-        trend.to_csv(CSV, index=False)
     else:
         trend = pd.read_csv(CSV)
         validate_rates(trend, YEARS)
@@ -106,6 +131,11 @@ def main():
         return
 
     plot_trends(trend)
+    if args.refresh:
+        with TemporaryDirectory(dir=CSV.parent) as directory:
+            candidate = Path(directory) / CSV.name
+            trend.to_csv(candidate, index=False)
+            candidate.replace(CSV)
     print(f"Validated {len(trend)} observations and rebuilt both trend figures")
 
 
